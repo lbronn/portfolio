@@ -1,4 +1,4 @@
-/** Every page of the site. pages.spec.js fails when an index.html on disk is missing here. */
+/** Every page of the site. pages.spec.js fails when a published page is missing here. */
 export const PAGES = [
   { name: 'home', path: '/' },
   { name: 'boardprep', path: '/project/boardprep/' },

@@ -1,26 +1,26 @@
 import { readFileSync } from 'node:fs';
 import { test as base, expect } from '@playwright/test';
+import { isPublished } from './published.js';
 
 const PACKAGES = new URL('../../node_modules/@fontsource-variable/', import.meta.url);
 const STYLESHEET_HOST = 'fonts.googleapis.com';
 const FONT_HOST = 'fonts.gstatic.com';
 const FIRST_ERROR_STATUS = 400;
 
-/** The families the pages ask Google Fonts for -> the package file with the same axes. */
+/** The families and axes the site needs from Google Fonts -> the package file with the same axes. */
 const FONTS = {
-  'Bricolage Grotesque': { folder: 'bricolage-grotesque', css: 'standard.css' },
-  Onest: { folder: 'onest', css: 'index.css' },
+  'Bricolage Grotesque:opsz,wdth,wght@12..96,75..100,500..800': { family: 'Bricolage Grotesque', folder: 'bricolage-grotesque', css: 'standard.css' },
+  'Onest:wght@400;500': { family: 'Onest', folder: 'onest', css: 'index.css' },
 };
+const NEEDED_FONTS = Object.keys(FONTS).sort().join(' + ');
 
-function fontFaces(family) {
-  const { folder, css } = FONTS[family];
+function fontFaces({ family, folder, css }) {
   return readFileSync(new URL(`${folder}/${css}`, PACKAGES), 'utf8')
     .replaceAll(`'${family} Variable'`, `'${family}'`)
     .replaceAll('url(./', `url(https://${FONT_HOST}/${folder}/`);
 }
 
-/** Family names in a Google Fonts URL: "family=Onest:wght@400;500" -> "Onest". */
-const familiesIn = (url) => url.searchParams.getAll('family').map((value) => value.split(':')[0]);
+const fontsAskedFor = (url) => url.searchParams.getAll('family').sort().join(' + ');
 
 async function serveFonts(route, url) {
   const headers = { 'access-control-allow-origin': '*' };
@@ -28,11 +28,16 @@ async function serveFonts(route, url) {
     await route.fulfill({ headers, contentType: 'font/woff2', body: readFileSync(new URL(`.${url.pathname}`, PACKAGES)) });
     return;
   }
-  await route.fulfill({ headers, contentType: 'text/css', body: familiesIn(url).map(fontFaces).join('\n') });
+  await route.fulfill({ headers, contentType: 'text/css', body: Object.values(FONTS).map(fontFaces).join('\n') });
 }
 
-const isKnownFont = (url) => url.host === FONT_HOST
-  || (url.host === STYLESHEET_HOST && familiesIn(url).every((family) => family in FONTS));
+/** Why a request to another host is refused; nothing for the site's own fonts. */
+function refusal(url) {
+  if (url.host === FONT_HOST) return undefined;
+  if (url.host !== STYLESHEET_HOST) return `request to another host: ${url}`;
+  if (fontsAskedFor(url) === NEEDED_FONTS) return undefined;
+  return `the Google Fonts link asks for "${fontsAskedFor(url)}", but the site needs "${NEEDED_FONTS}"`;
+}
 
 function hideWebGL() {
   const { getContext } = HTMLCanvasElement.prototype;
@@ -45,16 +50,22 @@ export const test = base.extend({
   // off unless a test asks for it: drawing the portrait in software slows every other test down
   webGL: [false, { option: true }],
 
-  /** Every test uses this: no internet, and any failed request, console error or page error fails the test. */
+  /** Every test uses this: no internet, and any failed request, unpublished file, console error or page error fails the test. */
   problems: [async ({ context, page, baseURL, webGL }, use) => {
     const problems = [];
     const site = new URL(baseURL).host;
     if (!webGL) await context.addInitScript(hideWebGL);
     await context.route((url) => url.host !== site, async (route) => {
       const url = new URL(route.request().url());
-      if (isKnownFont(url)) return serveFonts(route, url);
-      problems.push(`request to another host: ${url}`);
+      const reason = refusal(url);
+      if (!reason) return serveFonts(route, url);
+      problems.push(reason);
       return route.abort();
+    });
+    // the local server has every file of the repo, Cloudflare only the published ones
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (url.host === site && !isPublished(url)) problems.push(`not published by .assetsignore: ${url.pathname}`);
     });
     page.on('response', (response) => {
       if (response.status() >= FIRST_ERROR_STATUS) problems.push(`${response.status()} from ${response.url()}`);

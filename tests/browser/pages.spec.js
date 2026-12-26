@@ -2,14 +2,15 @@ import { globSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { test, expect } from './fixtures.js';
 import { PAGES } from './page-list.js';
+import { PUBLISHED } from './published.js';
 import { animationsSettled, bringToRest, expectAccessible, expectImagesLoaded, expectNoSidewaysScroll, readWholePage } from './page-checks.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const NOT_THE_SITE = ['node_modules', 'playwright-report', 'test-results', '_bmad-output', 'docs', 'tests'];
+const PUBLISHED_PAGES = PUBLISHED.map((entry) => (entry.endsWith('/') ? `${entry}**/*.html` : entry)).filter((entry) => entry.endsWith('.html'));
 
-test('every page on disk is in the page list @desktop', () => {
-  const onDisk = globSync('**/index.html', { cwd: ROOT, exclude: NOT_THE_SITE })
-    .map((file) => `/${file.replace(/index\.html$/, '')}`);
+test('every published page is in the page list @desktop', () => {
+  const onDisk = globSync(PUBLISHED_PAGES, { cwd: ROOT })
+    .map((file) => `/${file.replace(/(^|\/)index\.html$/, '$1')}`);
   expect(onDisk.sort()).toEqual(PAGES.map(({ path }) => path).sort());
 });
 

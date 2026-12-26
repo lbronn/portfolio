@@ -14,7 +14,7 @@ The static site behind bronny.dev: HTML, CSS and vanilla JavaScript modules, wit
 ## Rules
 
 - **Public files:** the repo is public, and `.assetsignore` lists what the site publishes. A new top-level file or folder stays private until it is listed there.
-- **One layout switch:** the stacked query in `src/css/home.css` and `STACKED` in `src/js/main.js` are the same text. Change both together.
+- **One layout switch:** the stacked query in the files of `src/css/home/` and `STACKED` in `src/js/dom.js` are the same text. Change them all together.
 - **Every page is tested:** add a new page to the browser tests' page list.
 - **Motion:** every animation has a still version for `prefers-reduced-motion`.
 - **Without JavaScript:** the content stays visible and complete.

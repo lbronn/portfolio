@@ -5,6 +5,7 @@ import { globSync, readFileSync } from 'node:fs';
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const homeCss = globSync('src/css/home/*.css', { cwd: new URL('../', import.meta.url) }).map(read).join('\n');
 const domJs = read('src/js/dom.js');
+const heroCss = read('src/css/home/hero.css');
 const portraitJs = read('src/js/portrait-reveal.js');
 
 /** First group of the pattern; fails with a readable message when the source changed shape. */
@@ -47,7 +48,7 @@ test('no query in src/css/home/ switches the layout at another width', () => {
 
 test('photoOffset in portrait-reveal.js moves the photo as far as translateY in hero.css', () => {
   const [x, y] = find(portraitJs, /photoOffset = \[([^\]]+)\]/, 'photoOffset').split(',').map(Number);
-  const translateY = find(homeCss, /\.hero-portrait \.layer-photo \{ transform: translateY\(([^)]+)\); \}/, 'translateY of the photo');
+  const translateY = find(heroCss, /\.hero-portrait \.layer-photo \{ transform: translateY\(([^)]+)\); \}/, 'translateY of the photo');
   assert.match(translateY, /^(0|-?[\d.]+%)$/, 'translateY is a percentage of the portrait, like photoOffset');
   assert.equal(x, 0, 'hero.css only moves the photo up and down');
   assert.equal(y, parseFloat(translateY) / 100);

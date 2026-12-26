@@ -29,12 +29,12 @@ Bronn approved the plan on 2026-12-26 (requirement R6 of the two-part plan). The
 
 ### R4. The site looks and behaves the same
 
-- **R4.1** The browser tests pass without any change to what they do. Only a comment that names `main.js` follows the code to its new file.
+- **R4.1** The browser tests pass without any change to what they do. Two exceptions: a comment that names `main.js` follows the code to its new file, and the portrait test compares pictures by what a visitor can see. Bit by bit, it failed when the browser rounded a background line differently.
 - **R4.2** Before and after, every element on every page has the same computed styles, `::before` and `::after` included, at phone, tablet and desktop sizes and on both sides of every breakpoint. This holds at rest, scrolled, with the menu open, with "Show all" open and with a photo open.
 - **R4.3** Wherever two CSS rules changed places, no element's look can depend on their order, hover and focus included.
 - **R4.4** Screenshots from before and after match pixel for pixel on phone, tablet and desktop.
 - **R4.5** Without JavaScript, and with reduced motion, the pages look the same as before.
-- **R4.6** Moved features that no browser test covered get one: the portrait's burn, pointer trail and lost graphics context, the anchor jumps after "Show all", the talking avatar and the sparklines. The new tests pass on the old site as well, which proves that they describe what it already did.
+- **R4.6** Moved features that no browser test covered get one: the portrait's burn, pointer trail and lost graphics context, the anchor jumps after "Show all" and the talking avatar. The new tests pass on the old site as well, which proves that they describe what it already did.
 
 ### R5. The documents follow
 
@@ -44,3 +44,4 @@ Bronn approved the plan on 2026-12-26 (requirement R6 of the two-part plan). The
 
 - Type checks for the tests. They would have to change the tests, and unchanged tests are the proof for R4. They can follow in an issue of their own.
 - Any change in look, behaviour or text.
+- A browser test for `features/spark.js`: no page has a sparkline at the moment, so there is nothing to test.

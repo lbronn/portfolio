@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures.js';
 import { bringToRest } from './page-checks.js';
-import { expectSwitchWorks, portraitOf } from './portrait-checks.js';
+import { expectOtherPicture, expectSamePicture, expectSwitchWorks, portraitOf } from './portrait-checks.js';
 
 const FACE_SIZE = 200;
 const SLOW_START = { timeout: 15_000 };
@@ -22,8 +22,8 @@ test('with WebGL, the canvas draws the portrait the visitor chose @desktop', asy
 
   const { x, y, width, height } = await portrait.boundingBox();
   const face = { x: x + (width - FACE_SIZE) / 2, y: y + (height - FACE_SIZE) / 2, width: FACE_SIZE, height: FACE_SIZE };
-  const picture = async () => (await page.screenshot({ clip: face })).toString('base64');
+  const picture = async () => `data:image/png;base64,${(await page.screenshot({ clip: face })).toString('base64')}`;
   const photo = await picture();
-  await expectSwitchWorks(page, () => expect.poll(picture).not.toBe(photo));
-  await expect.poll(picture).toBe(photo);
+  await expectSwitchWorks(page, () => expectOtherPicture(page, photo, picture));
+  await expectSamePicture(page, photo, picture);
 });

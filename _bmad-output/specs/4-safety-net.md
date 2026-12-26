@@ -35,7 +35,7 @@ Left to #5, because they need code to move: the limit on file and function size,
 | # | Feature | What the tests prove |
 |---|---|---|
 | R4.1 | Menu | Opens and closes with the button, Escape, a link and a click outside. The button's label and state follow. It hides on scrolling down and returns on scrolling up. |
-| R4.2 | Carousels | Next and previous wrap around, the dots jump. It plays by itself, pauses under the pointer and on focus, and stays still for reduced motion. |
+| R4.2 | Carousels | A carousel with one photo, as all four have today, shows no controls. With more photos, which the test adds to the page: next and previous wrap around, the dots jump, it plays by itself, pauses under the pointer and on focus, and stays still for reduced motion. |
 | R4.3 | Sliders (desktop) | Projects opens on the middle card and wraps around. Achievements opens on the first card and stops at both ends. The counter follows. |
 | R4.4 | Photo viewer | Opens the photo that was clicked, moves with buttons and arrow keys, stops at both ends, closes with Escape, the button and a click outside, and gives focus back. |
 | R4.5 | "Show all" (stacked) | Only the featured cards show until it is pressed. Pressing again collapses the list and brings the heading back. |

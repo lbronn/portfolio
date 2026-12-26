@@ -41,6 +41,15 @@ test('Projects opens on the middle card and goes around in both directions @desk
   await expectCard(row, 3, 3);
 });
 
+test('Projects opens on the middle card after a stacked screen becomes wide @stacked', async ({ page }) => {
+  await page.goto('/');
+  const row = projects(page);
+  await bringToRest(page, row.track);
+  await page.setViewportSize(WIDE_SCREEN);
+  await bringToRest(page, row.next);
+  await expectCard(row, 2, 3);
+});
+
 test('Achievements opens on the first card and moves one card at a time @desktop', async ({ page }) => {
   await page.goto('/');
   const row = achievements(page);

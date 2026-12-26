@@ -1,9 +1,3 @@
-/**
- * Fails unless both secret scans find a planted secret and never show it.
- *
- * Runs the workflow's own commands in throwaway repositories. The clean run first
- * tells a finding from a scan that broke: both can exit with 1.
- */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { randomInt } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -58,6 +52,7 @@ function prove(scans, repo, { inMerge }) {
   for (const name of SCANNER_FILES) cpSync(name, join(repo, name), { recursive: true });
   git(repo, 'init', '-q', '-b', 'main');
   commit(repo, 'start');
+  // tells a finding from a scan that broke: both can exit with 1
   expectExit(scans, repo, CLEAN, secret, 'no secret yet');
 
   if (inMerge) {

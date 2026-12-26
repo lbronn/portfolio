@@ -51,11 +51,14 @@ Left to #5, because they need code to move: the limit on file and function size,
 - **R5.2** Betterleaks and gitleaks scan every commit, after a step proves that they still find a planted secret.
 - **R5.3** `.claude/checks.json` lists the same checks for local use.
 
-### R6. Three accessibility problems are fixed
+### R6. Four accessibility problems are fixed
 
 - **R6.1** On desktop the achievements row can be reached and scrolled with the keyboard. On stacked screens, where nothing scrolls, it is not an extra Tab stop.
-- **R6.2** The step numbers on the Work-to-Home page have a contrast of at least 3:1, the minimum for large text. This is the only visible change.
+- **R6.2** The step numbers on the Work-to-Home page have a contrast of at least 3:1, the minimum for large text.
 - **R6.3** The closing section of each case page is a named landmark.
+- **R6.4** On desktop the project cards beside the middle one fade less, so that their text and buttons reach 4.5:1 at rest at every desktop width. The tilt, the soft edges and the photo gallery stay the same. (Found by the new tests, decided by Bronn on 2026-12-26.)
+
+R6.2 and R6.4 are the only visible changes.
 
 ### R7. The project's rules don't contradict the global ones
 

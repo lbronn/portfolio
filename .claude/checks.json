@@ -6,6 +6,11 @@
       "command": "npm run lint"
     },
     {
+      "name": "types",
+      "folder": ".",
+      "command": "npm run typecheck"
+    },
+    {
       "name": "unit-tests",
       "folder": ".",
       "command": "npm test"

@@ -2,6 +2,13 @@ import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 
+/** Comments that would switch the type check off, whole or in part. In JSDoc `*` and `Function` also accept anything. */
+const TYPE_CHECK_ESCAPES = [
+  '@ts-ignore', '@ts-expect-error', '@ts-nocheck',
+  '{any', '<any', ': any', '| any', 'any}', 'any>', 'any[', 'any |',
+  '{*', '<*', ': *', '| *', '{Function', ': Function',
+];
+
 export default defineConfig([
   globalIgnores(['node_modules/', 'playwright-report/', 'test-results/']),
   {
@@ -23,7 +30,11 @@ export default defineConfig([
       'max-lines-per-function': ['error', { max: 50, skipBlankLines: true, skipComments: true }],
     },
   },
-  { files: ['src/**'], languageOptions: { globals: globals.browser } },
+  {
+    files: ['src/**'],
+    languageOptions: { globals: globals.browser },
+    rules: { 'no-warning-comments': ['error', { terms: TYPE_CHECK_ESCAPES, location: 'anywhere' }] },
+  },
   { files: ['tests/**', '.github/scripts/**', '*.config.js'], languageOptions: { globals: globals.node } },
   // page.evaluate callbacks run in the page
   { files: ['tests/browser/**'], languageOptions: { globals: globals.browser } },

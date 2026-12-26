@@ -53,6 +53,10 @@
     </script>
     <link rel="modulepreload" href="./src/js/dom.js" />
     <link rel="modulepreload" href="./src/js/lib.js" />
+    <!-- What portrait-reveal.js imports. It loads later itself: without these, its parts would cost one more round trip. -->
+    <link rel="modulepreload" href="./src/js/portrait-loop.js" fetchpriority="low" />
+    <link rel="modulepreload" href="./src/js/portrait-scene.js" fetchpriority="low" />
+    <link rel="modulepreload" href="./src/js/portrait-trail.js" fetchpriority="low" />
     <script type="module" src="./src/js/main.js"></script>
   </head>
   <body>

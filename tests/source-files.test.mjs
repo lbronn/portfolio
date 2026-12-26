@@ -15,6 +15,8 @@ const LOADS = {
   js: [STATIC_IMPORT, LAZY_IMPORT],
   css: [],
 };
+/** The markup without which a feature stops before its lazy import. A file that isn't listed starts on every page. */
+const LAZY_START = { 'src/js/features/hero.js': 'class="hero-portrait' };
 const COMMENTS = /<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm;
 
 const filesIn = (pattern) => globSync(pattern, { cwd: ROOT }).sort();
@@ -47,10 +49,11 @@ function lateModules(page) {
   const late = lateOf(atStart, [...entries, ...entries.flatMap((entry) => loadedBy(entry, [STATIC_IMPORT]))]);
   const used = new Set(atStart);
   for (const file of used) {
-    const lazy = loadedBy(file, [LAZY_IMPORT]);
-    const loadedLater = withImports(lazy);
-    late.push(...lateOf(loadedLater, [...lazy, ...atStart]));
-    loadedLater.forEach((module) => used.add(module));
+    const lazy = read(page).includes(LAZY_START[file] ?? '') ? loadedBy(file, [LAZY_IMPORT]) : [];
+    // only a preload counts here: Safari's engine asks again for a file that a lazy import is still loading
+    const theirImports = withImports(lazy.flatMap((module) => loadedBy(module, [STATIC_IMPORT])));
+    late.push(...lateOf(theirImports, atStart));
+    [...lazy, ...theirImports].forEach((module) => used.add(module));
   }
   return late;
 }
@@ -60,6 +63,10 @@ for (const page of PAGES) {
     assert.deepEqual(lateModules(page), []);
   });
 }
+
+test('the markup in LAZY_START is still on a page', () => {
+  assert.deepEqual(Object.values(LAZY_START).filter((markup) => !PAGES.some((page) => read(page).includes(markup))), []);
+});
 
 test('every stylesheet and script in src/ is used by a page', () => {
   const used = new Set(PAGES);

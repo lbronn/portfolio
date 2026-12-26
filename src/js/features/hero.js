@@ -49,7 +49,15 @@ export function initHero() {
   const photoImg = portrait.querySelector('.layer-photo');
   const boot = async () => {
     try {
-      const [photo, alt, { mountPortraitReveal }] = await Promise.all([decoded(photoImg), decoded(altImg), import('../portrait-reveal.js')]);
+      const [photo, alt, { mountPortraitReveal }] = await Promise.all([
+        decoded(photoImg),
+        decoded(altImg),
+        import('../portrait-reveal.js'),
+        // what portrait-reveal.js imports: asked for now, or the browser only finds out once it has that file
+        import('../portrait-loop.js'),
+        import('../portrait-scene.js'),
+        import('../portrait-trail.js'),
+      ]);
       reveal = mountPortraitReveal(required(portrait.querySelector('canvas'), 'the canvas in .hero-portrait'), photo, alt, {
         reducedMotion: reducedMotion(),
         onLost: () => { reveal = null; setMode('static'); },

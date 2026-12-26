@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "name": "lint",
+      "folder": ".",
+      "command": "npm run lint"
+    },
+    {
+      "name": "unit-tests",
+      "folder": ".",
+      "command": "npm test"
+    },
+    {
+      "name": "browser-phone",
+      "folder": ".",
+      "command": "BROWSER_TESTS_PORT=5186 npx playwright test --project=phone --workers=2 --output=test-results/phone"
+    },
+    {
+      "name": "browser-tablet",
+      "folder": ".",
+      "command": "BROWSER_TESTS_PORT=5187 npx playwright test --project=tablet --workers=2 --output=test-results/tablet"
+    },
+    {
+      "name": "browser-desktop",
+      "folder": ".",
+      "command": "BROWSER_TESTS_PORT=5188 npx playwright test --project=desktop --workers=2 --output=test-results/desktop"
+    },
+    {
+      "name": "dependencies",
+      "folder": ".",
+      "command": "python3 ~/.claude/hooks/check_dependencies.py package-lock.json"
+    }
+  ]
+}

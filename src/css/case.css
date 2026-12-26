@@ -46,7 +46,7 @@
 
 .case-steps { display: grid; }
 .case-step { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: start; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--rule); transition: background-color 0.3s; }
-.case-step-num { color: color-mix(in srgb, var(--ink) 18%, transparent); font-size: 56px; transition: color 0.3s; }
+.case-step-num { color: color-mix(in srgb, var(--ink) 47%, transparent); font-size: 56px; transition: color 0.3s; }
 .case-step:hover .case-step-num { color: var(--accent); }
 .case-step h3 { font-size: 30px; }
 .case-step p { max-width: 40em; margin-top: 6px; color: var(--ink-soft); }

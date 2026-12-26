@@ -2,6 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 const DEFAULT_PORT = 5186;
 const LOCAL_WORKERS = 4;
+// below the job's 15 minutes: Playwright still writes its report when it ends a slow run itself
+const CI_TIME_LIMIT_MS = 10 * 60 * 1000;
 const isCI = Boolean(process.env.CI);
 // a port of its own lets several runs work at the same time
 const origin = `http://127.0.0.1:${process.env.BROWSER_TESTS_PORT ?? DEFAULT_PORT}`;
@@ -15,6 +17,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: isCI,
   retries: 0,
+  globalTimeout: isCI ? CI_TIME_LIMIT_MS : 0,
   workers: isCI ? '100%' : LOCAL_WORKERS,
   reporter: isCI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {

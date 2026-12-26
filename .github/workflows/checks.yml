@@ -51,9 +51,7 @@ jobs:
 
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium webkit
-      # Shorter than the job's limit: a slow run then fails and keeps its report, a run replaced by a newer push doesn't.
       - run: npm run test:browser
-        timeout-minutes: 10
 
       - name: Keep the browser report
         if: ${{ failure() }}

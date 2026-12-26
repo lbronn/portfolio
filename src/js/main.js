@@ -245,7 +245,8 @@ function initLightbox() {
   const dialog = document.querySelector('dialog.lightbox');
   const items = [...document.querySelectorAll('[data-lightbox-src]')];
   if (!dialog || !items.length) return;
-  const img = dialog.querySelector('img');
+  const img = new Image();
+  dialog.append(img);
   const prev = dialog.querySelector('.lb-prev');
   const next = dialog.querySelector('.lb-next');
   let index = 0;

@@ -5,6 +5,10 @@ import { noTypeEscapes } from '../eslint.config.js';
 RuleTester.describe = describe;
 RuleTester.it = it;
 
+const BRACED_TAGS = [
+  'arg', 'argument', 'augments', 'enum', 'exception', 'extends', 'implements', 'param', 'prop', 'property',
+  'return', 'returns', 'satisfies', 'template', 'this', 'throws', 'typedef',
+];
 const REFUSED = [
   '/** @type {any} */',
   '/** @type { any } */',
@@ -16,6 +20,13 @@ const REFUSED = [
   '/** @type {Map<string, *>} */',
   '/** @type {Array<Function>} */',
   '/** @type {"a}" | any} */',
+  '/** @type {"a\\"" | any | "b"} */',
+  "/** @type {'a\\'' | any | 'b'} */",
+  '/** @type {`a\\`` | any | `b`} */',
+  '/** @type {{ value: any }} */',
+  '/** @type {{ any: any }} */',
+  '/** @type {T extends string ? any : number} */',
+  '/** @type {{ size: T extends string ? any : number }} */',
   '/** @type any */',
   '/** @param {function} run */',
   '/** @template [T=any] */',
@@ -38,6 +49,7 @@ const REFUSED = [
   '/* the types are wrong\n * @ts-ignore */',
   '// @ts-nocheck',
   '// @TS-NoCheck',
+  ...BRACED_TAGS.map((tag) => `/** @${tag} {any} */`),
 ];
 const ALLOWED = [
   '// note: any width works, {any} too',
@@ -49,12 +61,18 @@ const ALLOWED = [
   '/** @type {"any" | \'*\'} */',
   '/** @type {Company | many | anyone} */',
   '/** @type {FunctionList} */',
+  '/** @type {{any: number}} */',
+  '/** @type {{ any?: number }} */',
+  '/** @type {{a: string, any: number}} */',
+  '/** @type {(any: number) => void} */',
+  '/** @type {"a\\"" | "any"} */',
   '/**\n * @type {{\n *   name: string,\n *   size: number,\n * }}\n */',
   "/** @import { Layer } from './portrait-reveal.js' */",
   '// never use @ts-ignore here, nor @ts-nocheck',
   '/* TypeScript only reads the last line:\n * @ts-ignore\n */',
   '/* @ts-nocheck only works after two slashes */',
   '/** @see {@link https://example.com/any} */',
+  '/** @see {any} */',
   '/** @template [T=string] any kind of text */',
   '/** @extends {Array<number>} any list of numbers */',
   'const any = 2 * 3;',

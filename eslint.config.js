@@ -8,14 +8,15 @@ const SKIPS_A_LINE = /^[\s/*]*@ts-(?:ignore|expect-error)/;
 const SKIPS_THE_FILE = /^\/*\s*@ts-nocheck/i;
 /** Up to the bracket that opens a type: after a tag, after the name of a parameter, or the default of a template. */
 const TYPE_STARTS = [
-  /@\w+\s*\{(?!@)/g,
+  /@(?:type|typedef|param|arg|argument|prop|property|returns?|this|enum|extends|augments|implements|satisfies|throws|exception|template)\s*\{(?!@)/g,
   /@(?:param|arg|argument|prop|property)\s+(?:\[[^\n{}]*\]|[^\s{}]+)\s*\{(?!@)/g,
   /@template\s[^\n]*?\[(?=\s*[\w$]+\s*=)/g,
 ];
 /** TypeScript also reads these without braces, where the end of the type can't be told from the text after it. */
 const TYPE_WITHOUT_BRACES = /^\s*@(?:type|this|enum|extends|augments|implements)\b(?!\s*\{)/m;
-const ACCEPTS_ANYTHING = /(?<![\w$])(?:any|[Ff]unction)(?![\w$])|\*/;
-const TEXT_IN_TYPE = /'[^']*'|"[^"]*"|`[^`]*`/g;
+/** The same word before a colon is only a name, unless a condition's ? comes first. */
+const ACCEPTS_ANYTHING = /(?<![\w$])(?!(?<=[{([,;]\s*)\w+\s*\??\s*:)(?:any|[Ff]unction)(?![\w$])|\*/;
+const TEXT_IN_TYPE = /'(?:\\[^]|[^'\\])*'|"(?:\\[^]|[^"\\])*"|`(?:\\[^]|[^`\\])*`/g;
 
 /** The type between the bracket that opens at `start` and its partner. It can hold brackets and texts of its own. */
 function typeAt(source, start) {

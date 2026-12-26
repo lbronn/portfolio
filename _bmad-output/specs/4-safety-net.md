@@ -10,8 +10,8 @@ Merging to `main` puts the change live on bronny.dev. Nothing checks it first, a
 
 ### R1. Only the site's files are published
 
-- **R1.1** `.assetsignore` ignores everything and then lists what is published: `index.html`, `project/` and `src/`. A new top-level file or folder stays private until it is listed.
-- **R1.2** A test fails when a tracked file outside that list would be published, and when a page, stylesheet or script refers to a local file that would not be published or doesn't exist.
+- **R1.1** `.assetsignore` ignores everything and then lists what is published: `index.html`, `project/` and `src/`. A new top-level file or folder stays private until it is listed, and hidden files (such as `.env`) stay private everywhere.
+- **R1.2** A test fails when a tracked file outside that list would be published, and when a page, stylesheet or script refers to a local file that would not be published or doesn't exist. The browser tests fail too when a page requests an unpublished file.
 
 ### R2. Strict linters with zero findings
 
@@ -47,16 +47,16 @@ Left to #5, because they need code to move: the limit on file and function size,
 
 ### R5. Every pull request runs all of it
 
-- **R5.1** GitHub Actions runs the linters, the unit tests, the browser tests and a check for known vulnerabilities on pull requests into `development` and `main`.
-- **R5.2** Betterleaks and gitleaks scan every commit, after a step proves that they still find a planted secret.
-- **R5.3** `.claude/checks.json` lists the same checks for local use.
+- **R5.1** GitHub Actions runs the linters, the unit tests, the browser tests and a check for known vulnerabilities (high and critical) on pull requests into `development` and `main`.
+- **R5.2** Betterleaks and gitleaks scan every commit, after a step proves that they still find a planted secret, also one in a merge commit or marked with an "allow" comment.
+- **R5.3** `.claude/checks.json` lists the linters, all tests and a package check for local use. The secret scan is not in it, because Bronn's own Git hook runs it on every commit.
 
 ### R6. Four accessibility problems are fixed
 
 - **R6.1** On desktop the achievements row can be reached and scrolled with the keyboard. On stacked screens, where nothing scrolls, it is not an extra Tab stop.
 - **R6.2** The step numbers on the Work-to-Home page have a contrast of at least 3:1, the minimum for large text.
 - **R6.3** The closing section of each case page is a named landmark.
-- **R6.4** On desktop the project cards beside the middle one fade less, so that their text and buttons reach 4.5:1 at rest at every desktop width. The tilt, the soft edges and the photo gallery stay the same. (Found by the new tests, decided by Bronn on 2026-12-26.)
+- **R6.4** On desktop the project cards beside the middle one fade less, so that their text and buttons reach 4.5:1 at rest at every desktop width. Their lowest opacity goes from 0.6 to 0.9; 0.85 and 0.89 still failed at some widths. The tilt, the soft edges that hide the row's ends, and the photo gallery stay the same. (Found by the new tests, decided by Bronn on 2026-12-26.)
 
 R6.2 and R6.4 are the only visible changes.
 

@@ -4,7 +4,7 @@ Rules for this project only. They add to the global `~/.claude/CLAUDE.md`, which
 
 ## What this is
 
-The static site behind bronny.dev: HTML, CSS and vanilla JavaScript modules, without a build step or runtime packages. npm packages are for linting and testing only. `README.md` describes the structure, the commands and the layout rules.
+The static site behind bronny.dev: HTML, CSS and vanilla JavaScript modules, without a build step or runtime packages. npm packages are for linting and testing only. So far it has a light theme only, with its own fonts, Bricolage Grotesque and Onest. `README.md` describes the structure, the commands and the layout rules.
 
 ## Branches and releases
 
@@ -18,5 +18,4 @@ The static site behind bronny.dev: HTML, CSS and vanilla JavaScript modules, wit
 - **Every page is tested:** add a new page to the browser tests' page list.
 - **Motion:** every animation has a still version for `prefers-reduced-motion`.
 - **Without JavaScript:** the content stays visible and complete.
-- **Look:** the site has one light theme and its own fonts, Bricolage Grotesque and Onest.
 - **Specs, diagrams and pull request pictures** go in `_bmad-output/`.

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const homeCss = read('src/css/home.css');
-const mainJs = read('src/js/main.js');
+const domJs = read('src/js/dom.js');
 const portraitJs = read('src/js/portrait-reveal.js');
 
 /** First group of the pattern; fails with a readable message when the source changed shape. */
@@ -14,7 +14,7 @@ function find(source, pattern, what) {
   return match[1];
 }
 
-const STACKED = find(mainJs, /const STACKED = '([^']+)'/, 'STACKED in main.js');
+const STACKED = find(domJs, /const STACKED = '([^']+)'/, 'STACKED in dom.js');
 const LANDSCAPE_MAX = Number(find(STACKED, /^\(width <= (\d+)px\)/, 'the landscape width in STACKED'));
 const PORTRAIT_END = Number(find(STACKED, /\(width < (\d+)px\)$/, 'the upright width in STACKED'));
 
@@ -34,7 +34,7 @@ const widthQueries = [...homeCss.matchAll(/@media ([^{]+)\{/g)]
   .filter((query) => query.includes('width'));
 
 for (const [name, query] of Object.entries(SWITCH_QUERIES)) {
-  test(`home.css has the ${name} query that belongs to STACKED in main.js`, () => {
+  test(`home.css has the ${name} query that belongs to STACKED in dom.js`, () => {
     assert.ok(widthQueries.includes(query), `not in home.css: ${query}`);
   });
 }

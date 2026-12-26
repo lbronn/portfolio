@@ -38,6 +38,8 @@
         setTimeout(function () { if (!window.__revealBooted) root.classList.remove("reveal-ready"); }, 3000);
       })();
     </script>
+    <link rel="modulepreload" href="./src/js/dom.js" />
+    <link rel="modulepreload" href="./src/js/lib.js" />
     <script type="module" src="./src/js/main.js"></script>
   </head>
   <body>

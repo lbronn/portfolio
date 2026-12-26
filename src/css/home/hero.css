@@ -1,0 +1,117 @@
+/* ---------- Hero ---------- */
+.hero { --paper: #eef3f4; --ink-soft: #4b5575; --brand: #0063ad; position: relative; height: 100svh; min-height: 680px; overflow: hidden; background: var(--paper); color: var(--ink); }
+
+/* min-content = the name's width, so long meta lines wrap before they reach the portrait */
+.hero-intro { position: absolute; top: 50%; left: var(--gutter); z-index: 3; transform: translateY(-42%); width: min-content; }
+.hero-name { font-family: var(--display); font-variation-settings: "wdth" 75, "opsz" 96; font-size: clamp(64px, 8.4vw, 136px); font-weight: 800; line-height: 0.84; letter-spacing: -0.01em; text-transform: uppercase; }
+.hero-name span { display: block; animation: rise 0.9s var(--ease) both; }
+.hero-name span + span { animation-delay: 80ms; }
+.hero-meta { letter-spacing: 0.05em; text-transform: uppercase; animation: rise 0.9s 0.2s var(--ease) both; }
+.hero-meta li { display: flex; align-items: flex-start; gap: 10px; }
+
+/* icon centred on the first line of a wrapped item (1.6 = inherited line-height) */
+.hero-meta .icon { width: 15px; height: 15px; margin-top: calc((1.6em - 15px) / 2); color: var(--brand); }
+.hero-meta-top { display: grid; gap: 8px; margin-top: 32px; font-size: 13px; }
+.hero-meta-bar { display: none; grid-column: 1 / -1; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding-bottom: 14px; border-bottom: 1px solid #0b102624; font-size: 12px; }
+.hero-stage { position: absolute; inset: 0; z-index: 1; }
+
+/* 64vw cap: on tall, narrow desktop windows a purely height-driven portrait runs into the name column */
+.hero-portrait { position: absolute; bottom: -40px; left: 50%; height: min(calc(100% - 64px), 64vw); aspect-ratio: 946 / 883; transform: translate(-50%); animation: fade 1s both; }
+.hero-portrait img, .hero-portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-portrait canvas { opacity: 0; transition: opacity 0.2s; }
+
+/* Calibration knob: keep equal to photoOffset in portrait-reveal.js; 0 while photo and 3D model share a frame */
+.hero-portrait .layer-photo { transform: translateY(0); }
+.hero-portrait.is-intro .layer-photo { opacity: 0; }
+.hero-portrait.is-static img { transition: opacity 0.6s; }
+
+.hero-portrait.is-static[data-layer="photo"] .layer-alt,
+.hero-portrait.is-static[data-layer="alt"] .layer-photo { opacity: 0; }
+.hero-portrait.is-webgl img { visibility: hidden; transition: visibility 0s 0.2s; }
+.hero-portrait.is-webgl canvas { opacity: 1; }
+.hero-panels { position: absolute; top: 50%; right: var(--gutter); z-index: 3; display: grid; gap: 14px; width: 236px; transform: translateY(-50%); }
+.hud-title { margin-top: 8px; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; }
+.hud-sub { color: var(--ink-soft); font-size: 12px; line-height: 1.4; letter-spacing: 0.03em; text-transform: uppercase; }
+.hud-spark { display: block; width: 100%; height: 30px; margin-top: 10px; overflow: visible; }
+.hud-spark polyline { fill: none; stroke: currentColor; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hud-link:hover .hud-spark { color: var(--brand); }
+.hud-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.hud-stats dt { color: var(--ink-soft); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; }
+.hud-stats dd { margin-top: 4px; font: 800 34px/1 var(--display); font-variation-settings: "wdth" 75, "opsz" 48; }
+.hero-bar { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 28px; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; animation: fade 1s 0.4s both; }
+.hero-switch { justify-self: start; display: inline-flex; align-items: center; gap: 12px; padding: 4px 14px 4px 4px; border-radius: 999px; text-align: left; transition: background-color 0.2s; }
+.hero-switch:hover { background: #0b10260f; }
+.switch-icon { display: grid; place-items: center; width: 40px; height: 40px; border: 1.5px solid var(--ink); border-radius: 50%; transition: transform 0.5s var(--ease), background-color 0.2s, color 0.2s; }
+.switch-icon .icon { width: 18px; height: 18px; stroke-width: 1.8px; }
+.hero-switch:hover .switch-icon { background: var(--ink); color: var(--paper); }
+.hero-switch[aria-pressed="true"] .switch-icon { transform: rotate(180deg); }
+.hero-switch-title { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+.hero-switch-sub { display: block; color: var(--ink-soft); font-size: 11px; }
+.hero-cta-wrap { grid-column: 3; justify-self: end; }
+
+/* outline button: a 1px brand line around a see-through fill of the surface it sits on (also "See on LinkedIn" on the ink band) */
+.hero-cta { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border: 1px solid var(--brand); color: var(--brand); background: color-mix(in srgb, var(--paper) 85%, transparent); clip-path: var(--cut); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: background-color 0.2s, color 0.2s; }
+.hero-cta:hover { background: var(--brand); color: var(--paper); }
+.hero-cta:focus-visible { outline-color: currentColor; outline-offset: -4px; } /* clip-path clips the outset ring */
+.hero-cta .icon-grid { display: none; } /* stands in for the label when the hero button is icon-only (mobile) */
+
+/* Mobile hero: a one-column grid. .hero-bar becomes display: contents so the portrait switch and "View projects" can
+   share the portrait's grid cell: square icon-only buttons on the portrait's left and right edges, level with his face.
+   --pw = portrait width (946 / 883 = its aspect ratio; the svh cap keeps it inside short, landscape screens). Its 100%
+   means the same in the portrait (stage width) and in the buttons' margins (the shared grid cell). */
+@media (width <= 1024px), (orientation: portrait) and (width < 1200px) {
+  .hero { --pw: min(100%, 720px, calc((100svh - 140px) * 946 / 883)); --stage-top: 12px; --hero-btn: 48px; --pgap: 14px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; height: auto; min-height: 0; padding: 96px 0 28px; }
+  .hero-intro, .hero-panels { position: relative; inset: auto; transform: none; }
+  .hero-intro { grid-row: 1; width: auto; padding: 0 var(--gutter); }
+  .hero-stage { position: relative; grid-row: 2; grid-column: 1; margin-top: var(--stage-top); }
+  .hero-portrait { position: relative; bottom: auto; left: auto; width: var(--pw); height: auto; margin: 0 auto; transform: none; }
+  .hero-bar { display: contents; }
+
+  /* centred 32% down the frame (0.3 = 0.32 * 883 / 946 of its width): beside his face, where the photo and the 3D model
+     leave the frame empty; on the frame's own edges, but never closer to the screen edge than the gutter */
+  .hero-switch, .hero-cta-wrap { grid-row: 2; grid-column: 1; align-self: start; z-index: 4; margin-top: calc(var(--stage-top) + var(--pw) * 0.3 - var(--hero-btn) / 2); animation: fade 1s 0.4s both; }
+  .hero-cta-wrap { justify-self: end; margin-right: max(var(--gutter), (100% - var(--pw)) / 2); }
+  .hero-panels { grid-row: 3; grid-column: 1 / -1; width: auto; gap: var(--pgap); padding: 24px var(--gutter) 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-meta-bar { grid-row: 4; grid-column: 1 / -1; margin: 20px var(--gutter) 0; padding-bottom: 0; border-bottom: 0; animation: fade 1s 0.4s both; }
+
+  /* both buttons: chamfered squares, icon only (the labels stay as their accessible names); the switch in ink, "View projects" in brand blue */
+  .hero-switch, .hero-cta-wrap .hero-cta { justify-content: center; gap: 0; width: var(--hero-btn); height: var(--hero-btn); padding: 0; }
+  .hero-switch { justify-self: start; margin-left: max(var(--gutter), (100% - var(--pw)) / 2); border: 1px solid var(--ink); border-radius: 0; background: color-mix(in srgb, var(--paper) 85%, transparent); clip-path: var(--cut); }
+  .hero-switch:hover { background: color-mix(in srgb, var(--paper) 85%, transparent); } /* touch: no sticky grey */
+  .hero-switch:focus-visible { outline-color: currentColor; outline-offset: -4px; } /* clip-path clips the outset ring */
+  .switch-icon, .hero-switch:hover .switch-icon { width: auto; height: auto; border: 0; background: none; color: inherit; }
+  .switch-icon .icon { width: 20px; height: 20px; }
+  .hero-switch-sub { display: none; }
+  .hero-switch-title, .hero-cta-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hero-cta-wrap .hero-cta .icon { width: 18px; height: 18px; }
+  .hero-cta-wrap .icon-arrow { display: none; }
+  .hero-cta-wrap .icon-grid { display: block; }
+}
+
+@media (width <= 768px) {
+  .hero { --pw: min(100%, 420px, 44.9966svh); --stage-top: 4px; --hero-btn: 44px; --pgap: 10px; padding: 84px 0 20px; }
+  .hero-panels { grid-template-columns: 1fr 1fr; padding-top: 18px; }
+  .hero-intro { text-align: center; }
+  .hero-meta-top { display: none; }
+  .hero-meta-bar { display: flex; gap: 6px 18px; font-size: 11px; }
+  .hero-name { font-size: 8.5vw; white-space: nowrap; }
+  .hero-name span { display: inline; }
+  .hero-panels > :last-child { grid-column: 1 / -1; }
+}
+
+@media (width <= 400px) {
+  .hero { --pw: min(100%, 40.7112svh); --pgap: 8px; }
+}
+
+/* Phones in landscape: name and meta on the left, the portrait (with its two buttons) on the right */
+@media (width <= 1024px) and (orientation: landscape) and (height <= 600px) {
+  .hero { --pw: min(100%, calc((100svh - 96px) * 946 / 883)); --stage-top: 0px; --pgap: 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 8px; padding-top: 76px; }
+  .hero-intro { grid-row: 1; grid-column: 1; align-self: center; padding-right: 0; text-align: left; }
+  .hero-name { font-size: clamp(44px, 7.4vw, 72px); white-space: normal; }
+  .hero-name span { display: block; }
+  .hero-meta-top { display: grid; margin-top: 20px; font-size: 12px; }
+  .hero-meta-bar { display: none; }
+  .hero-stage, .hero-switch, .hero-cta-wrap { grid-row: 1; grid-column: 2; }
+  .hero-panels { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-panels > :last-child { grid-column: auto; }
+}

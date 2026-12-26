@@ -1,0 +1,30 @@
+/* ---------- Contact ---------- */
+.contact { display: grid; grid-template-columns: 1fr 1fr; align-items: end; align-content: center; gap: clamp(40px, 6vw, 96px); padding-bottom: clamp(80px, 10vw, 130px); }
+.contact-title { font-size: clamp(80px, 11vw, 170px); }
+.contact-sub { margin-top: 20px; color: var(--ink-soft); font-size: 18px; }
+.contact-list { display: grid; gap: 18px; }
+.paper .contact-list a { display: grid; grid-template-columns: 7em 1fr auto; align-items: center; gap: 16px; padding: 16px 20px; }
+.contact-value { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.contact-value span { min-width: 0; overflow-wrap: anywhere; }
+.contact-logo { width: 20px; height: 20px; flex-shrink: 0; fill: currentColor; }
+.contact-list .icon { width: 18px; height: 18px; transition: transform 0.3s var(--ease), color 0.2s; }
+.contact-list a:hover .icon { color: var(--brand); transform: translate(2px, -2px); }
+
+/* Contact and the footer share one ink band and one contour artwork, so nothing divides them */
+.contact-end { position: relative; isolation: isolate; max-width: var(--max); margin: 0 auto; }
+.contact-end.tone { padding-bottom: 0; }
+
+@media (width <= 1024px), (orientation: portrait) and (width < 1200px) {
+  .contact { grid-template-columns: 1fr; }
+}
+
+@media (width <= 768px) {
+  .paper .contact-list a { grid-template-columns: 1fr auto; gap: 2px 12px; }
+  .contact-list .hud-label, .contact-value { grid-column: 1; }
+  .contact-list .icon { grid-area: 1 / 2 / span 2; }
+}
+
+@media (width <= 560px) {
+  .contact-title { font-size: clamp(64px, 20vw, 110px); }
+  .contact-sub { font-size: 16px; }
+}

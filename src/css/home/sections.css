@@ -1,0 +1,64 @@
+/* ---------- Sections ---------- */
+.section { position: relative; isolation: isolate; max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); padding-top: clamp(80px, 10vw, 130px); }
+.section:has(+ .tone) { padding-bottom: clamp(80px, 10vw, 130px); } /* room before a dark band (Off the clock -> Contact) */
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(32px, 4vw, 48px); }
+.sec-title { font-size: clamp(56px, 8vw, 120px); }
+.sec-meta { padding-bottom: 6px; text-align: right; }
+.sec-sub { color: var(--ink-soft); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* slider controls shared by Projects and Achievements: "01 / 03" + prev/next (features/sliders.js) */
+.slide-nav { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+.sec-sub + .slide-nav { margin-top: 12px; }
+.slide-count { margin-right: 6px; font-variant-numeric: tabular-nums; }
+.icon-btn { padding: 11px; }
+.icon-btn .icon { width: 18px; height: 18px; }
+.icon-btn[aria-disabled="true"] { opacity: 0.35; cursor: default; } /* a straight slider at either end */
+
+.show-all { display: none; } /* stacked (mobile) layout only */
+
+/* cards rotate in 3D as they cross the horizontal scrollport (Projects, the Off the clock gallery) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes coverflow {
+      0% { opacity: var(--edge-opacity, 0.6); transform: rotateY(38deg) scale(0.88); }
+      50% { opacity: 1; transform: rotateY(0) scale(1); }
+      100% { opacity: var(--edge-opacity, 0.6); transform: rotateY(-38deg) scale(0.88); }
+    }
+  }
+}
+
+/* ---------- Stacked (phones in both orientations, tablets in portrait): every sideways slider becomes a vertical stack ---------- */
+@media (width <= 1024px), (orientation: portrait) and (width < 1200px) {
+  .slide-nav { display: none; } /* nothing to page through */
+
+  /* Projects / Achievements: two cards until "Show all" (features/show-all.js sets .is-collapsed / .is-expanded) */
+
+  /* fixed width (fits "Show less" too), so the title beside it never reflows when it toggles */
+  .sec-head .show-all { display: inline-flex; justify-content: center; gap: 5px; width: 8.4em; padding: 10px 8px; font-size: 11px; white-space: nowrap; animation: fade 0.6s 0.3s both; }
+  .show-all .icon { width: 13px; height: 13px; transition: rotate 0.3s var(--ease); }
+  .show-all[aria-expanded="true"] .icon { rotate: 180deg; }
+  .sec-head:has(.show-all) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; }
+  .sec-head:has(.show-all) .sec-title { grid-area: 1 / 1; }
+  .sec-head:has(.show-all) .show-all { grid-area: 1 / 2; }
+  .sec-head:has(.show-all) .sec-meta { grid-area: 2 / 1 / 3 / -1; padding-bottom: 0; text-align: left; }
+  .sec-meta:has(> .slide-nav:only-child) { display: none; } /* Projects: its meta only holds the hidden slider arrows */
+  [data-collapsible] > [data-featured] { order: -1; } /* the two shown cards lead the list */
+  [data-collapsible].is-collapsed > :not([data-featured]) { display: none; }
+  [data-collapsible].is-expanded > :not([data-featured]) { animation: rise 0.7s var(--ease) both; }
+}
+
+@media (width <= 768px) {
+  .sec-head { flex-direction: column; align-items: start; gap: 8px; }
+  .sec-meta { text-align: left; }
+  .slide-nav { justify-content: flex-start; }
+}
+
+@media (width <= 560px) {
+  .section { padding-top: clamp(56px, 14vw, 80px); }
+  .tone, .section:has(+ .tone) { padding-bottom: clamp(56px, 14vw, 80px); }
+  .sec-head { margin-bottom: 24px; }
+  .sec-title { font-size: clamp(32px, 11vw, 72px); } /* "Achievements" + "Show all" share a row down to 320px */
+
+  /* compact buttons: smaller padding and type, same 44px-ish tap height */
+  .cut-btn, .hero-cta { gap: 8px; padding: 10px 16px; font-size: 12px; }
+}

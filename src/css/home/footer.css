@@ -1,0 +1,13 @@
+/* ---------- Footer ---------- */
+.footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: var(--max); margin: 0 auto; padding: 24px var(--gutter); color: var(--ink-soft); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+.footer-name { color: var(--ink); font-size: 22px; }
+.footer-brand { display: inline-flex; align-items: center; gap: 12px; }
+.footer-logo { width: auto; height: 32px; }
+.footer-copy { white-space: nowrap; } /* the favicon's "B." in white on a transparent background */
+
+@media (width <= 560px) {
+  .footer { gap: 12px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); font-size: 12px; }
+  .footer-brand { gap: 10px; }
+  .footer-name { font-size: 20px; }
+  .footer-logo { height: 28px; }
+}

@@ -15,6 +15,7 @@
 .case-in > * { animation: case-in 0.9s var(--ease) both; animation-delay: calc(var(--i, 0) * 80ms); }
 .case-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); }
 .case-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+
 /* min(64px, 15vw): below ~430px the title shrinks so "Thrombolaize" fits a 320px screen whole; anywhere = safety net */
 .case-title { margin: 18px 0 20px; font-size: clamp(min(64px, 15vw), 9.5vw, 136px); overflow-wrap: anywhere; }
 .case-title em { color: var(--accent); font-style: normal; }
@@ -46,7 +47,7 @@
 
 .case-steps { display: grid; }
 .case-step { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: start; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--rule); transition: background-color 0.3s; }
-.case-step-num { color: color-mix(in srgb, var(--ink) 18%, transparent); font-size: 56px; transition: color 0.3s; }
+.case-step-num { color: color-mix(in srgb, var(--ink) 47%, transparent); font-size: 56px; transition: color 0.3s; }
 .case-step:hover .case-step-num { color: var(--accent); }
 .case-step h3 { font-size: 30px; }
 .case-step p { max-width: 40em; margin-top: 6px; color: var(--ink-soft); }
@@ -65,6 +66,7 @@
   .case-hero, .case-sec-head { grid-template-columns: 1fr; }
   .case-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
 @media (width <= 600px) {
   .case-crumb { display: none; }
   .case-grid { grid-template-columns: 1fr; }

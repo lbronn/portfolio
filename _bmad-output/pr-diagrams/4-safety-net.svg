@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="Before: every merge into main published the whole repo without a check. After: a pull request passes three checks, goes to development, and main publishes only the listed files." font-family="Fira Sans, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#475569"/></marker></defs>
+  <rect width="960" height="430" fill="#ffffff"/>
+  <g font-size="18" font-weight="700" fill="#0b1026"><text x="30" y="38">Before</text><text x="30" y="188">After</text></g>
+  <g fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"><rect x="30" y="58" width="170" height="70" rx="10"/><rect x="290" y="58" width="150" height="70" rx="10"/></g>
+  <rect x="530" y="58" width="400" height="70" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"><path d="M200 93H284"/><path d="M440 93H524"/><path d="M180 293H224"/><path d="M500 293H544"/><path d="M690 293H734"/></g>
+  <g fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"><rect x="30" y="258" width="150" height="70" rx="10"/><rect x="550" y="258" width="140" height="70" rx="10"/></g>
+  <rect x="230" y="208" width="270" height="170" rx="10" fill="#eff6ff" stroke="#0063ad" stroke-width="1.5"/>
+  <rect x="740" y="218" width="190" height="150" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <g font-size="15" fill="#0b1026" text-anchor="middle">
+    <text x="115" y="98">Pull request</text><text x="365" y="98">main</text>
+    <text x="730" y="88">bronny.dev publishes every file in the repo,</text><text x="730" y="110">and nothing was checked first</text>
+    <text x="105" y="298">Pull request</text><text x="620" y="298">development</text>
+    <text x="835" y="248" font-weight="700">main: bronny.dev</text><text x="835" y="282">index.html</text><text x="835" y="306">project/</text><text x="835" y="330">src/</text><text x="835" y="354">and nothing else</text>
+  </g>
+  <g font-size="15" fill="#0b1026"><text x="250" y="238" font-weight="700">Three checks</text><text x="250" y="268">1. Linters and unit tests</text><text x="250" y="296">2. Browser tests: iPhone,</text><text x="268" y="318">tablet and desktop</text><text x="250" y="348">3. Secret scan of every commit</text></g>
+</svg>

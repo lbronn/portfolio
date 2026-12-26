@@ -195,6 +195,13 @@ function initSliders() {
     const count = nav.querySelector('.slide-count');
     const [prev, next] = nav.querySelectorAll('[data-slide-step]');
     const pad = (n) => String(n).padStart(2, '0');
+    const stacked = window.matchMedia(STACKED);
+    // Safari can't focus a scroller by itself, so without links or buttons inside, the keyboard can't scroll it
+    const needsTabStop = !track.querySelector('a[href], button');
+    const setTabStop = () => {
+      if (needsTabStop && !stacked.matches) track.tabIndex = 0;
+      else track.removeAttribute('tabindex');
+    };
     let index = 0;
     const left = (card) => (loop
       ? card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2
@@ -220,12 +227,16 @@ function initSliders() {
     }));
     ['pointerdown', 'wheel', 'keydown'].forEach((type) => track.addEventListener(type, () => { moved = true; }, { passive: true }));
     const start = loop ? Math.floor(cards.length / 2) : 0;
+    setTabStop();
     show(0);
     go(start, 'instant');
     // web fonts resize the cards after first layout and the browser may re-snap to another card: put the start card back
     document.fonts.ready.then(() => { if (!moved) go(start, 'instant'); });
     // stacked on small screens (no scrolling there): back on a wide screen, open on the start card again
-    window.matchMedia(STACKED).addEventListener('change', (e) => { if (!e.matches && !moved) go(start, 'instant'); });
+    stacked.addEventListener('change', () => {
+      setTabStop();
+      if (!stacked.matches && !moved) go(start, 'instant');
+    });
   });
 }
 
@@ -234,7 +245,8 @@ function initLightbox() {
   const dialog = document.querySelector('dialog.lightbox');
   const items = [...document.querySelectorAll('[data-lightbox-src]')];
   if (!dialog || !items.length) return;
-  const img = dialog.querySelector('img');
+  const img = new Image();
+  dialog.append(img);
   const prev = dialog.querySelector('.lb-prev');
   const next = dialog.querySelector('.lb-next');
   let index = 0;

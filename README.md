@@ -4,8 +4,14 @@ Static portfolio: HTML, CSS and vanilla JS ES modules with a raw WebGL hero. No 
 
 ## Run locally
 
-    npm run dev      # python3 -m http.server 5173 → http://localhost:5173
-    npm test         # node:test suite for src/js/lib.js
+Needs Node 24.
+
+    npm ci
+    npm run dev            # python3 -m http.server 5173 → http://localhost:5173
+    npm run lint           # ESLint, Stylelint and html-validate
+    npm test               # node:test suite: src/js/lib.js, the layout rules and the publish list
+    npx playwright install chromium webkit    # the first time only
+    npm run test:browser   # Playwright: phone, tablet and desktop
 
 ## Structure
 
@@ -14,6 +20,13 @@ Static portfolio: HTML, CSS and vanilla JS ES modules with a raw WebGL hero. No 
 - `src/js/main.js`: DOM wiring (one null-safe init per feature)
 - `src/js/lib.js`: pure helpers (tested)
 - `src/js/portrait-reveal.js`: WebGL burn/trail portrait (lazy-loaded)
+- `tests/*.test.mjs`: unit tests; `tests/browser/`: browser tests
+- `.assetsignore`: the publish list
+
+## Release
+
+- Pull requests go into `development`. Merging into `main` publishes to https://bronny.dev.
+- Only what `.assetsignore` lists is public. List a new top-level file or folder there if the site needs it.
 
 ## Responsive layout
 

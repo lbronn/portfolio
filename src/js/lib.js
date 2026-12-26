@@ -33,7 +33,7 @@ export function sparkPoints(values) {
   const span = Math.max(...values) - min || 1;
   const last = values.length - 1;
   return values
-    .map((v, i) => `${+((i / last) * 100).toFixed(2)},${+(28 - ((v - min) / span) * 24).toFixed(2)}`)
+    .map((v, i) => `${Number(((i / last) * 100).toFixed(2))},${Number((28 - ((v - min) / span) * 24).toFixed(2))}`)
     .join(' ');
 }
 

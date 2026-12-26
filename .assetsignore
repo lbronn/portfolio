@@ -3,3 +3,5 @@
 !/index.html
 !/project/
 !/src/
+# Last, because the last match wins: hidden files stay private inside those folders too.
+.*

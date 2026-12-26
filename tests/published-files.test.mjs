@@ -8,7 +8,7 @@ import { join } from 'node:path';
 const ROOT = join(import.meta.dirname, '..');
 const SITE = 'https://bronny.dev/';
 const PUBLISHED = ['index.html', 'project', 'src'];
-const PRIVATE_SAMPLES = ['node_modules/pkg/index.js', '.github/workflows/checks.yml', '.claude/checks.json', 'new-file.html', 'new-folder/page.html'];
+const PRIVATE_SAMPLES = ['node_modules/pkg/index.js', '.github/workflows/checks.yml', '.claude/checks.json', 'new-file.html', 'new-folder/page.html', 'src/.env', 'project/.DS_Store'];
 const REFERENCES = [
   /\s(?:[\w-]*src|href)="([^"]+)"/g,
   /\s(?:image)?srcset="([^"]+)"/g,
@@ -46,9 +46,10 @@ function localTargets(file) {
     .map(({ reference, url }) => ({ reference, target: decodeURIComponent(url.pathname.slice(1)).replace(/(^|\/)$/, '$1index.html') }));
 }
 
-test('only index.html, project/ and src/ are published', () => {
+test('only index.html, project/ and src/ are published, without hidden files', () => {
   const published = publishedOf([...filesInRepo(), ...PRIVATE_SAMPLES]);
   assert.deepEqual([...new Set(published.map((file) => file.split('/')[0]))].sort(), PUBLISHED);
+  assert.deepEqual(published.filter((file) => PRIVATE_SAMPLES.includes(file)), []);
 });
 
 test('every local reference points to a published file', () => {

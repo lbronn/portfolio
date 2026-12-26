@@ -2,31 +2,40 @@ import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 
-const TS_COMMENT = /@ts-(?:ignore|expect-error|nocheck)\b/;
-/** A JSDoc tag up to the brace that opens its type. TypeScript also reads a type after the name of a parameter. */
-const TYPED_TAG = /@\w+\s*\{|@(?:param|arg|argument|prop|property)\s+[^\s{}]+\s*\{/g;
+/** TypeScript only obeys these at the start of a comment's last line. */
+const SKIPS_A_LINE = /^[\s/*]*@ts-(?:ignore|expect-error)/;
+/** And this one only at the start of a // comment, in any letter case. */
+const SKIPS_THE_FILE = /^\/*\s*@ts-nocheck/i;
+/** Up to the bracket that opens a type: after a tag, after the name of a parameter, or the default of a template. */
+const TYPE_STARTS = [
+  /@\w+\s*\{(?!@)/g,
+  /@(?:param|arg|argument|prop|property)\s+(?:\[[^\n{}]*\]|[^\s{}]+)\s*\{(?!@)/g,
+  /@template\s[^\n]*?\[(?=\s*[\w$]+\s*=)/g,
+];
 /** TypeScript also reads these without braces, where the end of the type can't be told from the text after it. */
-const TYPE_WITHOUT_BRACES = /^\s*@(?:type|this|enum)\b(?!\s*\{)/m;
-const ACCEPTS_ANYTHING = /(?<![\w$])(?:any|Function)(?![\w$])|\*/;
+const TYPE_WITHOUT_BRACES = /^\s*@(?:type|this|enum|extends|augments|implements)\b(?!\s*\{)/m;
+const ACCEPTS_ANYTHING = /(?<![\w$])(?:any|[Ff]unction)(?![\w$])|\*/;
 const TEXT_IN_TYPE = /'[^']*'|"[^"]*"|`[^`]*`/g;
 
-/** The type between the brace that opens at `start` and its partner. It can hold braces and texts of its own. */
+/** The type between the bracket that opens at `start` and its partner. It can hold brackets and texts of its own. */
 function typeAt(source, start) {
   let depth = 0;
-  for (const { 0: token, index } of source.slice(start).matchAll(new RegExp(`${TEXT_IN_TYPE.source}|[{}]`, 'g'))) {
-    if (token === '{') depth += 1;
-    if (token === '}') depth -= 1;
+  for (const { 0: token, index } of source.slice(start).matchAll(new RegExp(`${TEXT_IN_TYPE.source}|[{}[\\]]`, 'g'))) {
+    if ('{['.includes(token)) depth += 1;
+    if (']}'.includes(token)) depth -= 1;
     if (depth === 0) return source.slice(start + 1, start + index).replace(TEXT_IN_TYPE, '');
   }
   return '';
 }
 
 function typeEscapeIn({ type, value }) {
-  if (TS_COMMENT.test(value)) return 'This comment switches the type check off: fix the type instead.';
+  const skipsTheCheck = SKIPS_A_LINE.test(value.split('\n').at(-1)) || (type === 'Line' && SKIPS_THE_FILE.test(value));
+  if (skipsTheCheck) return 'This comment switches the type check off: fix the type instead.';
   if (type !== 'Block' || !value.startsWith('*')) return undefined;
   const source = value.replace(/^[ \t]*\*/gm, '');
   if (TYPE_WITHOUT_BRACES.test(source)) return 'Put the type between braces.';
-  const isLoose = [...source.matchAll(TYPED_TAG)].some(({ 0: tag, index }) => ACCEPTS_ANYTHING.test(typeAt(source, index + tag.length - 1)));
+  const isLoose = TYPE_STARTS.flatMap((pattern) => [...source.matchAll(pattern)])
+    .some(({ 0: start, index }) => ACCEPTS_ANYTHING.test(typeAt(source, index + start.length - 1)));
   return isLoose ? 'This type accepts anything (any, * or Function): write the real one.' : undefined;
 }
 

@@ -4,8 +4,9 @@ const DEFAULT_PORT = 5186;
 const LOCAL_WORKERS = 4;
 // below the job's 15 minutes: Playwright still writes its report when it ends a slow run itself
 const CI_TIME_LIMIT_MS = 10 * 60 * 1000;
-// a GitHub runner paints without a graphics card, so scrolling through a page takes far longer there
+// a GitHub runner paints without a graphics card, and a fresh one is slowest at its first drawing
 const CI_TEST_TIME_LIMIT_MS = 90 * 1000;
+const CI_EXPECT_TIME_LIMIT_MS = 15 * 1000;
 const isCI = Boolean(process.env.CI);
 // a port of its own lets several runs work at the same time
 const origin = `http://127.0.0.1:${process.env.BROWSER_TESTS_PORT ?? DEFAULT_PORT}`;
@@ -20,6 +21,7 @@ export default defineConfig({
   forbidOnly: isCI,
   retries: 0,
   timeout: isCI ? CI_TEST_TIME_LIMIT_MS : undefined,
+  expect: { timeout: isCI ? CI_EXPECT_TIME_LIMIT_MS : undefined },
   globalTimeout: isCI ? CI_TIME_LIMIT_MS : 0,
   workers: isCI ? '100%' : LOCAL_WORKERS,
   reporter: isCI ? [['list'], ['html', { open: 'never' }]] : 'list',

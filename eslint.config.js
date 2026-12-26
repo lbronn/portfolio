@@ -19,6 +19,8 @@ export default defineConfig([
       'no-empty': 'error',
       complexity: ['error', 10],
       'max-depth': ['error', 3],
+      'max-lines': ['error', { max: 200, skipBlankLines: true, skipComments: true }],
+      'max-lines-per-function': ['error', { max: 50, skipBlankLines: true, skipComments: true }],
     },
   },
   { files: ['src/**'], languageOptions: { globals: globals.browser } },

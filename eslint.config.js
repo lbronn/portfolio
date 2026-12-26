@@ -22,7 +22,7 @@ export default defineConfig([
     },
   },
   { files: ['src/**'], languageOptions: { globals: globals.browser } },
-  { files: ['tests/**', '*.config.js'], languageOptions: { globals: globals.node } },
+  { files: ['tests/**', '.github/scripts/**', '*.config.js'], languageOptions: { globals: globals.node } },
   // page.evaluate callbacks run in the page
   { files: ['tests/browser/**'], languageOptions: { globals: globals.browser } },
 ]);

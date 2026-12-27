@@ -22,17 +22,17 @@ const PROPERTY_NAME = new RegExp(
   String.raw`(?<=(?:[{([,;]|${COMPLETE_TYPE.source}\s*\n)\s*(?:readonly\s+)?)(?:any|[Ff]unction)(?=\s*\??\s*:)`,
   'g',
 );
-const TEXT_IN_TYPE = /'(?:\\[^]|[^'\\])*'|"(?:\\[^]|[^"\\])*"|`(?:\\[^]|[^`\\])*`/g;
+const TEXT_OR_COMMENT = /'(?:\\[^]|[^'\\])*'|"(?:\\[^]|[^"\\])*"|`(?:\\[^]|[^`\\])*`|\/\/.*/g;
 
-/** The type between the bracket that opens at `start` and its partner. It can hold brackets and texts of its own. */
+/** The type between the bracket that opens at `start` and its partner, or all that follows if a comment hides the partner. */
 function typeAt(source, start) {
+  const type = source.slice(start).replace(TEXT_OR_COMMENT, (token) => (token.startsWith('//') ? '' : "''"));
   let depth = 0;
-  for (const { 0: token, index } of source.slice(start).matchAll(new RegExp(`${TEXT_IN_TYPE.source}|[{}[\\]]`, 'g'))) {
-    if ('{['.includes(token)) depth += 1;
-    if (']}'.includes(token)) depth -= 1;
-    if (depth === 0) return source.slice(start + 1, start + index).replace(TEXT_IN_TYPE, "''");
+  for (const { 0: bracket, index } of type.matchAll(/[{}[\]]/g)) {
+    depth += '{['.includes(bracket) ? 1 : -1;
+    if (depth === 0) return type.slice(1, index);
   }
-  return '';
+  return type;
 }
 
 function typeEscapeIn({ type, value }) {

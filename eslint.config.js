@@ -14,19 +14,25 @@ const TYPE_STARTS = [
 ];
 /** TypeScript also reads these without braces, where the end of the type can't be told from the text after it. */
 const TYPE_WITHOUT_BRACES = /^\s*@(?:type|this|enum|extends|augments|implements)\b(?!\s*\{)/m;
-/** The same word before a colon is only a name, unless a condition's ? comes first. */
-const ACCEPTS_ANYTHING = /(?<![\w$])(?!(?<=[{([,;]\s*)\w+\s*\??\s*:)(?:any|[Ff]unction)(?![\w$])|\*/;
-const TEXT_IN_TYPE = /'(?:\\[^]|[^'\\])*'|"(?:\\[^]|[^"\\])*"|`(?:\\[^]|[^`\\])*`/g;
+const ACCEPTS_ANYTHING = /(?<![\w$])(?:any|[Ff]unction)(?![\w$])|\*/;
+/** After an arrow or one of these words, the type continues on the next line. */
+const COMPLETE_TYPE = /[\w$\])}>'](?<!=>|(?<![\w$])(?:asserts|extends|infer|is|keyof|readonly|typeof|unique))/;
+/** The same word before a colon is only a name, unless it can be a branch of a condition. */
+const PROPERTY_NAME = new RegExp(
+  String.raw`(?<=(?:[{([,;]|${COMPLETE_TYPE.source}\s*\n)\s*(?:readonly\s+)?)(?:any|[Ff]unction)(?=\s*\??\s*:)`,
+  'g',
+);
+const TEXT_OR_COMMENT = /'(?:\\[^]|[^'\\])*'|"(?:\\[^]|[^"\\])*"|`(?:\\[^]|[^`\\])*`|\/\/.*/g;
 
-/** The type between the bracket that opens at `start` and its partner. It can hold brackets and texts of its own. */
+/** The type between the bracket that opens at `start` and its partner, or all that follows if a comment hides the partner. */
 function typeAt(source, start) {
+  const type = source.slice(start).replace(TEXT_OR_COMMENT, (token) => (token.startsWith('//') ? '' : "''"));
   let depth = 0;
-  for (const { 0: token, index } of source.slice(start).matchAll(new RegExp(`${TEXT_IN_TYPE.source}|[{}[\\]]`, 'g'))) {
-    if ('{['.includes(token)) depth += 1;
-    if (']}'.includes(token)) depth -= 1;
-    if (depth === 0) return source.slice(start + 1, start + index).replace(TEXT_IN_TYPE, '');
+  for (const { 0: bracket, index } of type.matchAll(/[{}[\]]/g)) {
+    depth += '{['.includes(bracket) ? 1 : -1;
+    if (depth === 0) return type.slice(1, index);
   }
-  return '';
+  return type;
 }
 
 function typeEscapeIn({ type, value }) {
@@ -36,7 +42,7 @@ function typeEscapeIn({ type, value }) {
   const source = value.replace(/^[ \t]*\*/gm, '');
   if (TYPE_WITHOUT_BRACES.test(source)) return 'Put the type between braces.';
   const isLoose = TYPE_STARTS.flatMap((pattern) => [...source.matchAll(pattern)])
-    .some(({ 0: start, index }) => ACCEPTS_ANYTHING.test(typeAt(source, index + start.length - 1)));
+    .some(({ 0: start, index }) => ACCEPTS_ANYTHING.test(typeAt(source, index + start.length - 1).replace(PROPERTY_NAME, '')));
   return isLoose ? 'This type accepts anything (any, * or Function): write the real one.' : undefined;
 }
 

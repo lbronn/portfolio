@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="How the rule reads a type now: it empties quoted texts and drops // comments, removes names such as any before a colon, and then searches what is left for any, function or a star. A property only named any is accepted, a property whose type is any is refused." font-family="Fira Sans, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#475569"/></marker></defs>
+  <rect width="960" height="400" fill="#ffffff"/>
+  <text x="30" y="38" font-size="18" font-weight="700" fill="#0b1026">How the lint rule reads a type now</text>
+  <rect x="30" y="60" width="200" height="80" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <g fill="#eff6ff" stroke="#0063ad" stroke-width="1.5"><rect x="270" y="60" width="200" height="80" rx="10"/><rect x="510" y="60" width="200" height="80" rx="10"/><rect x="750" y="60" width="180" height="80" rx="10"/></g>
+  <g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"><path d="M230 100H264"/><path d="M470 100H504"/><path d="M710 100H744"/></g>
+  <g font-size="15" fill="#0b1026" text-anchor="middle">
+    <text x="130" y="94" font-weight="700">The type</text><text x="130" y="118">inside the braces</text>
+    <text x="370" y="94" font-weight="700">Empty quoted texts</text><text x="370" y="118">and drop // comments</text>
+    <text x="610" y="94" font-weight="700">Remove names</text><text x="610" y="118">any: and readonly any:</text>
+    <text x="840" y="94" font-weight="700">Search the rest</text><text x="840" y="118">any, function or *</text>
+  </g>
+  <g stroke-width="1.5"><rect x="30" y="180" width="435" height="190" rx="10" fill="#f0fdf4" stroke="#15803d"/><rect x="495" y="180" width="435" height="190" rx="10" fill="#fef2f2" stroke="#dc2626"/></g>
+  <g font-size="16" font-weight="700" fill="#0b1026"><text x="50" y="210">Accepted: any is only a name</text><text x="515" y="210">Refused: any is the type</text></g>
+  <g font-size="15" fill="#0b1026" font-family="Menlo, Consolas, monospace" xml:space="preserve">
+    <text x="50" y="244">{ readonly any: number }</text>
+    <text x="50" y="280">{ name: string</text><text x="50" y="302">  any: number }</text>
+    <text x="515" y="244">{ readonly any: any }</text>
+    <text x="515" y="280">T extends string ?</text><text x="515" y="302">  any : number</text>
+  </g>
+  <g font-size="15" fill="#0b1026"><text x="50" y="344">Both were refused before</text><text x="515" y="344">Same as before, now with tests of its own</text></g>
+</svg>

@@ -1,0 +1,31 @@
+/* ---------- Skills ---------- */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.skill h3 { margin: 10px 0; font-size: 36px; }
+.skill-desc { margin-bottom: 16px; color: var(--ink-soft); font-size: 15px; }
+.logos { display: flex; flex-wrap: wrap; gap: 8px; }
+.logos li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 9px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 60%, #fff 40%); font-size: 13px; font-weight: 500; line-height: 1; transition: translate 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s; }
+.logos img { width: 20px; height: 20px; object-fit: contain; transition: scale 0.3s var(--ease); }
+.logos li:hover { translate: 0 -2px; border-color: var(--brand); box-shadow: 0 10px 20px -14px #0b102680; }
+.logos li:hover img { scale: 1.15; }
+
+@media (width <= 1024px), (orientation: portrait) and (width < 1200px) {
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .skills-grid > :last-child { grid-column: 1 / -1; }
+
+  /* Skills: icons only; each name stays as the icon's accessible text */
+  .logos { gap: 8px; }
+  .logos li { gap: 0; padding: 9px; }
+  .logos img { width: 22px; height: 22px; }
+  .logos li span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* a second skill with the same icon (e.g. Claude Skills after Claude Code): visually hidden, still read by screen readers */
+  .logos li[data-repeat-icon] { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@media (width <= 768px) {
+  .skills-grid { grid-template-columns: 1fr; }
+}
+
+@media (width <= 560px) {
+  .skill h3 { font-size: 30px; }
+}

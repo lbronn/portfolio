@@ -13,3 +13,7 @@ build
 
 # Impeccable design tool (local config)
 .impeccable/
+
+# Browser test output
+playwright-report
+test-results

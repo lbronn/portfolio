@@ -6,8 +6,30 @@
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 5173",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "playwright test",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:html",
+    "lint:js": "eslint . --max-warnings=0",
+    "lint:css": "stylelint \"src/css/**/*.css\" --max-warnings=0",
+    "lint:html": "html-validate --max-warnings=0 index.html \"project/**/*.html\"",
+    "typecheck": "tsc"
   },
-  "repository": { "type": "git", "url": "git+https://github.com/lbronn/portfolio.git" },
-  "license": "ISC"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lbronn/portfolio.git"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "@fontsource-variable/onest": "5.3.2",
+    "@playwright/test": "1.66.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "html-validate": "11.30.0",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard": "41.1.0",
+    "typescript": "7.1.2"
+  }
 }

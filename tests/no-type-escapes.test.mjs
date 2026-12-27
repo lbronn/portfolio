@@ -9,6 +9,10 @@ const BRACED_TAGS = [
   'arg', 'argument', 'augments', 'enum', 'exception', 'extends', 'implements', 'param', 'prop', 'property',
   'return', 'returns', 'satisfies', 'template', 'this', 'throws', 'typedef',
 ];
+const TYPE_OPERATORS = ['asserts', 'extends', 'infer', 'is', 'keyof', 'readonly', 'typeof', 'unique'];
+const COMPLETE_TYPES = [
+  'string', '1', 'this', '$is', 'Name$', 'string[]', 'Array<string>', '{ width: number }', '(string)', '"x"', "'x'", '`x`',
+];
 const REFUSED = [
   '/** @type {any} */',
   '/** @type { any } */',
@@ -49,6 +53,23 @@ const REFUSED = [
   '/* the types are wrong\n * @ts-ignore */',
   '// @ts-nocheck',
   '// @TS-NoCheck',
+  '/** @type {{ readonly size: any }} */',
+  '/** @type {{ readonly any: any }} */',
+  '/**\n * @type {{\n *   name: string\n *   size: any\n *   width: number\n * }}\n */',
+  '/**\n * @type {{\n *   name: string\n *   any: any\n * }}\n */',
+  '/**\n * @type {{\n *   name: string\n *   readonly any: any\n * }}\n */',
+  '/** @type {{ size:\n any }} */',
+  '/** @type {{ size:\n any\n name: string }} */',
+  '/** @type {() =>\n any} */',
+  '/** @type {T extends string ?\n any : number} */',
+  '/** @type {T extends string ?\n readonly any : number} */',
+  '/** @type {T extends string\n ? any\n : number} */',
+  '/** @type {T extends string ? string |\n any : number} */',
+  '/** @type {T extends string ? string &\n any : number} */',
+  '/** @type {T extends string ? () =>\n any : number} */',
+  '/** @type {T extends string ? U extends string ? "x" :\n any : number : string} */',
+  '/** @type {{ size: string any: number }} */',
+  ...TYPE_OPERATORS.map((operator) => `/** @type {T extends string ? ${operator}\n any : number} */`),
   ...BRACED_TAGS.map((tag) => `/** @${tag} {any} */`),
 ];
 const ALLOWED = [
@@ -65,6 +86,13 @@ const ALLOWED = [
   '/** @type {{ any?: number }} */',
   '/** @type {{a: string, any: number}} */',
   '/** @type {(any: number) => void} */',
+  '/** @type {[any: number, size: string]} */',
+  '/** @type {{readonly any: number}} */',
+  '/** @type {{ name: string; readonly Function?: number }} */',
+  '/**\n * @type {{\n *   name: string\n *   any: number\n * }}\n */',
+  '/**\n * @type {{\n *   name: string\n *\n *   any?: number\n * }}\n */',
+  '/**\n * @type {{\n *   name: string\n *   readonly any: number\n *   function: number\n *   Function: number\n * }}\n */',
+  ...COMPLETE_TYPES.map((type) => `/** @type {{ size: ${type}\n any: number }} */`),
   '/** @type {"a\\"" | "any"} */',
   '/**\n * @type {{\n *   name: string,\n *   size: number,\n * }}\n */',
   "/** @import { Layer } from './portrait-reveal.js' */",

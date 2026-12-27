@@ -1,0 +1,24 @@
+/* ---------- About ---------- */
+
+/* text takes the width; the cards sit in a narrow column to its right, vertically centred on it; LinkedIn goes under them, flush right like "Who I am" */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); align-items: center; gap: 32px clamp(32px, 5vw, 72px); }
+.about-text p { max-width: 42em; font-size: 20px; line-height: 1.55; }
+.about-text p + p { margin-top: 16px; color: var(--ink-soft); }
+.facts { display: grid; gap: 14px; }
+.facts dd { margin-top: 6px; font-weight: 500; }
+.about-cta { grid-column: 2; justify-self: end; } /* holds a .hero-cta, so it matches "View projects" */
+
+@media (width <= 1024px), (orientation: portrait) and (width < 1200px) {
+  .about { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .about-cta { grid-column: auto; }
+}
+
+@media (width <= 768px) {
+  .about-cta { justify-self: start; } /* "Who I am" is left-aligned at this width */
+}
+
+@media (width <= 560px) {
+  .facts { grid-template-columns: 1fr; }
+  .about-text p { font-size: 17px; }
+}

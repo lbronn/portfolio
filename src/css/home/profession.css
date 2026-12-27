@@ -1,0 +1,44 @@
+/* ---------- Profession: horizontal roadmap, oldest stop first ---------- */
+.roadmap { --gap: clamp(20px, 2.4vw, 32px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); }
+.stop { display: flex; flex-direction: column; }
+.stop-sky { position: relative; height: 250px; }
+.stop-road { position: relative; height: 26px; }
+
+/* road: 12px ink with a dashed centre line, drawn from each stop's node to the next one's */
+.stop-road::before, .stop:first-child .stop-road::after { content: ""; position: absolute; top: 7px; left: 50%; width: calc(100% + var(--gap)); height: 12px; background: repeating-linear-gradient(90deg, #eef3f4cc 0 10px, transparent 10px 22px) center / 100% 2px no-repeat, var(--ink); }
+.stop:first-child .stop-road::after { left: 0; width: 50%; -webkit-mask: linear-gradient(90deg, transparent, #000 60%); mask: linear-gradient(90deg, transparent, #000 60%); }
+
+/* past the current stop the road runs on and fades out: what's next */
+.stop:last-child .stop-road::before { width: 50%; -webkit-mask: linear-gradient(90deg, #000 20%, transparent); mask: linear-gradient(90deg, #000 20%, transparent); }
+.stop-node { position: absolute; top: 13px; left: 50%; z-index: 1; width: 18px; height: 18px; translate: -50% -50%; rotate: 45deg; border: 2px solid var(--ink); background: var(--paper); }
+.stop.is-current .stop-node { border-color: var(--paper); background: var(--brand); animation: node-pulse 2.4s ease-out infinite; }
+.stop-flag { position: absolute; bottom: 0; left: 50%; width: 2px; height: 76px; translate: -50%; background: var(--ink); transform-origin: 50% 100%; }
+.stop-flag::after { content: ""; position: absolute; top: 0; left: 2px; width: 34px; height: 22px; background: var(--brand); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.stop-date { margin-top: 8px; color: var(--ink-soft); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-align: center; text-transform: uppercase; }
+.stop.is-current .stop-date { color: var(--brand); }
+
+/* the cards are Skills cards (.hud.skill, .skill-desc, scan reveal) with .tags; this only lays them out under the road */
+.stop-card { display: flex; flex-direction: column; flex: 1; margin-top: 18px; }
+.stop-role { margin-bottom: 10px; color: var(--brand); font-weight: 500; }
+.stop-card .tags { margin-top: auto; }
+
+@keyframes node-pulse { from { box-shadow: 0 0 0 0 #29a3ffaa; } to { box-shadow: 0 0 0 14px #29a3ff00; } }
+
+/* Stacked: oldest stop on top. A vertical road runs down the left rail; each stop has a "sky"
+   (flag + teleport circle + room for the figure), its date, then its card. */
+@media (width <= 1024px), (orientation: portrait) and (width < 1200px) {
+  .roadmap { --rail: 26px; --sky-h: 100px; --node-y: calc(var(--sky-h) + 9px); --stop-gap: 32px; display: block; }
+  .stop { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 16px; }
+  .stop:not(:last-child) { padding-bottom: var(--stop-gap); }
+  .stop-sky { grid-area: 1 / 2; height: var(--sky-h); } /* --sky-h, not --sky: that's the colour token the teleport ring uses */
+  .stop-road { grid-area: 1 / 1 / 4 / 2; height: auto; }
+  .stop-date { grid-area: 2 / 2; margin-top: 0; text-align: left; }
+  .stop-card { grid-area: 3 / 2; margin-top: 12px; }
+
+  /* road: 12px ink with a dashed centre line, from each node down to the next one's */
+  .stop-road::before, .stop:first-child .stop-road::after { top: var(--node-y); bottom: calc(-1 * (var(--stop-gap) + var(--node-y))); left: 50%; width: 12px; height: auto; translate: -50% 0; background: repeating-linear-gradient(180deg, #eef3f4cc 0 10px, transparent 10px 22px) center / 2px 100% no-repeat, var(--ink); }
+  .stop:first-child .stop-road::after { top: calc(var(--node-y) - 120px); bottom: auto; width: 12px; height: 120px; -webkit-mask: linear-gradient(180deg, transparent, #000 70%); mask: linear-gradient(180deg, transparent, #000 70%); }
+  .stop:last-child .stop-road::before { bottom: auto; width: 12px; height: 160px; -webkit-mask: linear-gradient(180deg, #000 20%, transparent); mask: linear-gradient(180deg, #000 20%, transparent); } /* what's next */
+  .stop-node { top: var(--node-y); }
+  .stop-flag { left: 10px; translate: 0; }
+}

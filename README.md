@@ -9,17 +9,19 @@ Needs Node 24.
     npm ci
     npm run dev            # python3 -m http.server 5173 → http://localhost:5173
     npm run lint           # ESLint, Stylelint and html-validate
-    npm test               # node:test suite: src/js/lib.js, the layout rules and the publish list
+    npm run typecheck      # TypeScript checks the JSDoc types in src/js/
+    npm test               # node:test suite: src/js/lib.js, the layout rules, the source files and the publish list
     npx playwright install chromium webkit    # the first time only
     npm run test:browser   # Playwright: phone, tablet and desktop
 
 ## Structure
 
 - `index.html`: home page; `project/<slug>/index.html`: case studies
-- `src/css/base.css`: tokens + shared primitives; `home.css`: home page; `case.css`: case studies
-- `src/js/main.js`: DOM wiring (one null-safe init per feature)
-- `src/js/lib.js`: pure helpers (tested)
-- `src/js/portrait-reveal.js`: WebGL burn/trail portrait (lazy-loaded)
+- `src/css/base.css`: tokens + shared primitives; `case.css`: case studies
+- `src/css/home/`: home page, one file per section with its own breakpoints; `sections.css`: what sections share
+- `src/js/main.js`: starts the features; `src/js/features/`: one file per feature (null-safe init)
+- `src/js/dom.js`: what features share; `src/js/lib.js`: pure helpers (tested)
+- `src/js/portrait-reveal.js`: WebGL burn/trail portrait (lazy-loaded), with its parts in `src/js/portrait-*.js`
 - `tests/*.test.mjs`: unit tests; `tests/browser/`: browser tests
 - `.assetsignore`: the publish list
 
@@ -31,7 +33,7 @@ Needs Node 24.
 ## Responsive layout
 
 - `(width <= 1024px), (orientation: portrait) and (width < 1200px)` is the stacked layout: phones in both orientations
-  and every tablet held upright, up to the iPad Pro 13" (1032px). Keep `STACKED` in `src/js/main.js` equal to it. There:
+  and every tablet held upright, up to the iPad Pro 13" (1032px). Keep `STACKED` in `src/js/dom.js` equal to it. There:
   - the nav is always the compact menu-button form;
   - the portrait switch and "View projects" are square icon-only buttons on the portrait's left and right edges;
   - Projects and Achievements stack vertically and show only their `data-featured` cards until "Show all";
@@ -50,7 +52,7 @@ turtleneck starts at y=402 (hair-to-collar height 359px), head centred at x=469,
 
 If the photo and 3D model layers don't line up, change the `photoOffset` default of `mountPortraitReveal()`
 in `src/js/portrait-reveal.js` and keep it equal to
-`.hero-portrait .layer-photo { transform: translateY(...) }` in `src/css/home.css`
+`.hero-portrait .layer-photo { transform: translateY(...) }` in `src/css/home/hero.css`
 (0.008 = 0.8%). Both are currently 0 because the two layers share a frame.
 
 Design inspired by rinlayheang.me.

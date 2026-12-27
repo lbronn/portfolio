@@ -27,7 +27,20 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="stylesheet" href="./src/css/base.css" />
-    <link rel="stylesheet" href="./src/css/home.css" />
+    <link rel="stylesheet" href="./src/css/home/nav.css" />
+    <!-- hero.css before sections.css, which overrides .hero-cta for "Show all" and the compact buttons -->
+    <link rel="stylesheet" href="./src/css/home/hero.css" />
+    <link rel="stylesheet" href="./src/css/home/sections.css" />
+    <link rel="stylesheet" href="./src/css/home/about.css" />
+    <link rel="stylesheet" href="./src/css/home/profession.css" />
+    <link rel="stylesheet" href="./src/css/home/figure.css" />
+    <link rel="stylesheet" href="./src/css/home/projects.css" />
+    <link rel="stylesheet" href="./src/css/home/skills.css" />
+    <link rel="stylesheet" href="./src/css/home/achievements.css" />
+    <link rel="stylesheet" href="./src/css/home/offclock.css" />
+    <link rel="stylesheet" href="./src/css/home/contact.css" />
+    <link rel="stylesheet" href="./src/css/home/footer.css" />
+    <link rel="stylesheet" href="./src/css/home/lightbox.css" />
     <script>
       // Hide [data-reveal] content before first paint so it can animate in.
       // Safety net: if main.js never boots (404, blocked module), show everything after 3 s.
@@ -38,6 +51,12 @@
         setTimeout(function () { if (!window.__revealBooted) root.classList.remove("reveal-ready"); }, 3000);
       })();
     </script>
+    <link rel="modulepreload" href="./src/js/dom.js" />
+    <link rel="modulepreload" href="./src/js/lib.js" />
+    <!-- What portrait-reveal.js imports. It loads later itself: without these, its parts would cost one more round trip. -->
+    <link rel="modulepreload" href="./src/js/portrait-loop.js" fetchpriority="low" />
+    <link rel="modulepreload" href="./src/js/portrait-scene.js" fetchpriority="low" />
+    <link rel="modulepreload" href="./src/js/portrait-trail.js" fetchpriority="low" />
     <script type="module" src="./src/js/main.js"></script>
   </head>
   <body>

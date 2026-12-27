@@ -1,0 +1,13 @@
+/* ---------- Lightbox (native <dialog>) ---------- */
+.lightbox { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 64px 16px; border: 0; background: #0b1026eb; color: inherit; }
+.lightbox[open] { display: grid; place-items: center; animation: fade 0.25s; }
+.lightbox::backdrop { background: transparent; }
+body:has(.lightbox[open]) { overflow: hidden; }
+.lightbox img { width: auto; height: auto; max-width: min(92vw, 900px); max-height: 86svh; animation: pop 0.35s var(--ease); }
+.lb-btn { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #eef3f480; color: var(--paper); font-size: 22px; clip-path: var(--cut); transition: background-color 0.2s, color 0.2s; }
+.lb-btn[hidden] { display: none; }
+.lb-btn:hover, .lb-btn:focus-visible { background: var(--sky); color: var(--ink); border-color: var(--sky); }
+.lb-btn:focus-visible { outline-offset: -4px; } /* clip-path would clip an outset ring */
+.lb-close { top: 16px; right: 16px; }
+.lb-prev { top: 50%; left: 16px; translate: 0 -50%; }
+.lb-next { top: 50%; right: 16px; translate: 0 -50%; }

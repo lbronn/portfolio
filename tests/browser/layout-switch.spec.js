@@ -16,7 +16,7 @@ for (const { name, viewport, stacked } of SCREENS) {
       await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible({ visible: stacked });
       await expect(page.getByRole('button', { name: 'Show all' })).toHaveCount(stacked ? 2 : 0);
       await expect(page.getByRole('button', { name: 'Next project' })).toBeVisible({ visible: !stacked });
-      // main.js decides with its own copy of the query how the figure travels
+      // dom.js has its own copy of the query, and it decides how the figure travels
       await expect(page.locator('.roadmap')).toHaveClass(stacked ? /tp-ready/ : /hop-ready/);
     });
   });

@@ -18,22 +18,61 @@
     {
       "name": "browser-phone",
       "folder": ".",
-      "command": "BROWSER_TESTS_PORT=5186 npx playwright test --project=phone --workers=2 --output=test-results/phone"
+      "command": "BROWSER_TESTS_PORT=5186 npx playwright test --forbid-only --project=phone --workers=2 --output=test-results/phone",
+      "ci": [
+        {
+          "folder": ".",
+          "command": "npm run test:browser"
+        }
+      ]
     },
     {
       "name": "browser-tablet",
       "folder": ".",
-      "command": "BROWSER_TESTS_PORT=5187 npx playwright test --project=tablet --workers=2 --output=test-results/tablet"
+      "command": "BROWSER_TESTS_PORT=5187 npx playwright test --forbid-only --project=tablet --workers=2 --output=test-results/tablet",
+      "ci": [
+        {
+          "folder": ".",
+          "command": "npm run test:browser"
+        }
+      ]
     },
     {
       "name": "browser-desktop",
       "folder": ".",
-      "command": "BROWSER_TESTS_PORT=5188 npx playwright test --project=desktop --workers=2 --output=test-results/desktop"
+      "command": "BROWSER_TESTS_PORT=5188 npx playwright test --forbid-only --project=desktop --workers=2 --output=test-results/desktop",
+      "ci": [
+        {
+          "folder": ".",
+          "command": "npm run test:browser"
+        }
+      ]
     },
     {
       "name": "dependencies",
       "folder": ".",
-      "command": "python3 ~/.claude/hooks/check_dependencies.py package-lock.json"
+      "command": "python3 ~/.claude/hooks/check_dependencies.py package-lock.json",
+      "local_only": "The script is not in this repo, so CI can't run it. Next to what `npm audit` checks, it looks in OSV's list of malicious packages and CISA's list of exploited flaws."
+    },
+    {
+      "name": "npm-audit",
+      "folder": ".",
+      "command": "npm audit --audit-level=high"
+    },
+    {
+      "name": "secret-scan-proof",
+      "folder": ".",
+      "command": "BETTERLEAKS_SCAN='betterleaks git --redact --no-banner --no-allow-signatures --include=merges --revision=HEAD .' GITLEAKS_SCAN='gitleaks git --redact --no-banner --verbose --ignore-gitleaks-allow --log-opts=\"--remerge-diff HEAD\" .' node .github/scripts/prove-secret-scan.mjs"
+    },
+    {
+      "name": "betterleaks",
+      "folder": ".",
+      "command": "betterleaks git --redact --no-banner --no-allow-signatures --include=merges --revision=HEAD ."
+    },
+    {
+      "name": "gitleaks",
+      "folder": ".",
+      "command": "gitleaks git --redact --no-banner --verbose --ignore-gitleaks-allow --log-opts=\"--remerge-diff HEAD\" ."
     }
   ]
 }

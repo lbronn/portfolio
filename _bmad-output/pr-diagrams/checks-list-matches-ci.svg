@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 458" role="img" aria-label="Before: The Mac ran 7 checks. GitHub also ran npm audit and three secret checks. After: 11 checks run on the Mac before a push, and GitHub runs the same commands on every pull request. All but the package script, which is not in the repo." font-family="Fira Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 458" role="img" aria-label="Before: The Mac ran 7 checks. GitHub also ran npm audit and three secret checks. After: 11 checks run on the Mac before a push, and GitHub runs the same checks on the pull request. Browser tests in one run. Not the package script, because it is not in the repo." font-family="Fira Sans, Arial, sans-serif">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#475569"/></marker></defs>
 <rect width="960" height="458" fill="#ffffff"/>
 <g font-size="18" font-weight="700" fill="#0b1026"><text x="30" y="38">Before</text><text x="30" y="188">After</text></g>
@@ -15,10 +15,11 @@
 <text x="850" y="323.0">development</text>
 <text x="485" y="88">The Mac ran 7 checks. GitHub also ran</text>
 <text x="485" y="110">npm audit and three secret checks</text>
-<text x="565" y="238" font-weight="700">GitHub, every pull request</text>
-<text x="565" y="316.0">The same commands</text>
-<text x="565" y="340.0">All but the package script,</text>
-<text x="565" y="364.0">which is not in the repo</text>
+<text x="565" y="238" font-weight="700">GitHub, on the pull request</text>
+<text x="565" y="304.0">The same checks</text>
+<text x="565" y="328.0">Browser tests in one run.</text>
+<text x="565" y="352.0">Not the package script, because</text>
+<text x="565" y="376.0">it is not in the repo</text>
 </g><g font-size="15" fill="#0b1026">
 <text x="50" y="238" font-weight="700">Mac, before a push: 11 checks</text>
 <text x="50" y="270">Lint, types, unit tests</text>

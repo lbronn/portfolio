@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 458" role="img" aria-label="Before: The Mac ran 7 checks. GitHub also ran npm audit and three secret checks. After: the same 11 checks run on the Mac before a push and on GitHub on every pull request." font-family="Fira Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 458" role="img" aria-label="Before: The Mac ran 7 checks. GitHub also ran npm audit and three secret checks. After: 11 checks run on the Mac before a push, and GitHub runs the same commands on every pull request. All but the package script, which is not in the repo." font-family="Fira Sans, Arial, sans-serif">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#475569"/></marker></defs>
 <rect width="960" height="458" fill="#ffffff"/>
 <g font-size="18" font-weight="700" fill="#0b1026"><text x="30" y="38">Before</text><text x="30" y="188">After</text></g>

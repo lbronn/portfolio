@@ -49,7 +49,7 @@ Left to #5, because they need code to move: the limit on file and function size,
 
 - **R5.1** GitHub Actions runs the linters, the unit tests, the browser tests and a check for known vulnerabilities (high and critical) on pull requests into `development` and `main`.
 - **R5.2** Betterleaks and gitleaks scan every commit, after a step proves that they still find a planted secret, also one in a merge commit or marked with an "allow" comment.
-- **R5.3** `.claude/checks.json` lists the linters, all tests and a package check for local use. The secret scan is not in it, because Bronn's own Git hook runs it on every commit.
+- **R5.3** `.claude/checks.json` lists every command that GitHub runs on pull requests, the secret scans included, and one more package check for local use. The browser tests are split by screen there, so that they run side by side.
 
 ### R6. Four accessibility problems are fixed
 
